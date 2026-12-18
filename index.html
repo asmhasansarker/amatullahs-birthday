@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy 1st Birthday Amatullah 🎂</title>
+<meta name="description" content="A beautiful birthday surprise for our little princess Amatullah.">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5a6c5;
+  --deep: #c44d83;
+  --gold: #d6ad59;
+  --cream: #fff9f5;
+  --text: #75435b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Hind Siliguri',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+.hero {
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:80px 20px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,#fff 0 4%,transparent 5%),
+    radial-gradient(circle at 85% 80%,#ffe3ee 0 5%,transparent 6%),
+    linear-gradient(135deg,#fff1f6,#fffaf0,#fce4ed);
+}
+
+.hero-content { position:relative; z-index:2; max-width:750px; }
+
+.crown {
+  font-size:65px;
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 5px 5px #d6ad5966);
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-15px) rotate(5deg); }
+}
+
+.small-title {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:14px;
+  font-weight:600;
+  margin:20px 0 12px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(45px,9vw,85px);
+  color:var(--deep);
+  line-height:1.15;
+  text-shadow:2px 3px 0 #fff;
+}
+
+.hero h2 {
+  font-size:clamp(24px,5vw,38px);
+  color:#b77a91;
+  margin-top:15px;
+  font-weight:500;
+}
+
+.hero p {
+  margin:20px auto;
+  font-size:18px;
+  line-height:1.9;
+}
+
+.photo-frame {
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  padding:8px;
+  margin:28px auto;
+  background:linear-gradient(135deg,#e6c16c,#fff,#e6a0bc);
+  box-shadow:0 10px 35px #c44d8330;
+}
+
+.photo-frame img {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid white;
+}
+
+.primary-btn {
+  border:none;
+  border-radius:50px;
+  padding:14px 30px;
+  background:linear-gradient(135deg,#e78bb1,#c44d83);
+  color:white;
+  font-size:17px;
+  box-shadow:0 7px 20px #c44d8340;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 25px #c44d8360;
+}
+
+section { padding:80px 20px; }
+
+.section-title {
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  color:var(--deep);
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.section-subtitle {
+  text-align:center;
+  margin-bottom:40px;
+  color:#a67b8d;
+}
+
+.about {
+  background:white;
+  text-align:center;
+}
+
+.about-card {
+  max-width:750px;
+  margin:auto;
+  padding:40px 30px;
+  background:#fff6fa;
+  border:1px solid #f7dbe6;
+  border-radius:25px;
+  box-shadow:0 10px 30px #b94b7510;
+}
+
+.about-card .big-heart { font-size:45px; }
+
+.about-card p {
+  font-size:18px;
+  line-height:2;
+  margin-top:15px;
+}
+
+.countdown-section {
+  background:linear-gradient(135deg,#fce4ed,#fff5ed);
+  text-align:center;
+}
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:30px;
+}
+
+.time-box {
+  width:105px;
+  padding:20px 10px;
+  border-radius:18px;
+  background:white;
+  box-shadow:0 5px 20px #c44d8315;
+}
+
+.time-box strong {
+  display:block;
+  font-size:35px;
+  color:var(--deep);
+}
+
+.time-box span { font-size:14px; }
+
+.gallery { background:white; }
+
+.gallery-grid {
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.gallery-item {
+  height:280px;
+  overflow:hidden;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ffe4ef,#fff2db);
+  box-shadow:0 8px 25px #c44d8315;
+}
+
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.gallery-item:hover img { transform:scale(1.08); }
+
+.letter-section {
+  background:linear-gradient(135deg,#fff2f6,#fff9ef);
+}
+
+.letter {
+  max-width:750px;
+  margin:auto;
+  padding:40px;
+  border-radius:8px;
+  background:white;
+  box-shadow:0 10px 35px #ad64801c;
+  border-top:5px solid var(--gold);
+  position:relative;
+}
+
+.letter h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--deep);
+  font-size:27px;
+  margin-bottom:20px;
+}
+
+.letter p {
+  font-size:18px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.surprise-section {
+  text-align:center;
+  background:white;
+}
+
+.gift { font-size:75px; margin:20px; }
+
+.surprise-message {
+  display:none;
+  max-width:650px;
+  margin:30px auto 0;
+  padding:30px;
+  background:#fff0f6;
+  border:1px solid #f6d2e0;
+  border-radius:25px;
+  animation:appear .8s ease;
+}
+
+.surprise-message h3 {
+  font-size:30px;
+  color:var(--deep);
+  margin-bottom:15px;
+}
+
+.surprise-message p {
+  font-size:18px;
+  line-height:1.9;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+footer {
+  background:#783d5a;
+  color:white;
+  text-align:center;
+  padding:35px 20px;
+  line-height:2;
+}
+
+footer .heart { color:#ffb1cf; font-size:22px; }
+
+.music-btn {
+  position:fixed;
+  bottom:22px;
+  right:20px;
+  width:52px;
+  height:52px;
+  border:none;
+  border-radius:50%;
+  background:var(--deep);
+  color:white;
+  font-size:22px;
+  box-shadow:0 5px 20px #0002;
+  z-index:10;
+}
+
+.float-item {
+  position:absolute;
+  bottom:-60px;
+  opacity:.6;
+  pointer-events:none;
+  animation:rise linear forwards;
+  z-index:1;
+}
+
+@keyframes rise {
+  to { transform:translateY(-120vh) rotate(360deg); opacity:0; }
+}
+
+#confetti {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:20;
+}
+
+@media(max-width:600px) {
+  section { padding:60px 17px; }
+  .photo-frame { width:185px; height:185px; }
+  .about-card,.letter { padding:27px 20px; }
+  .gallery-item { height:240px; }
+  .section-title { font-size:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+
+  <div class="hero-content">
+    <div class="crown">👑</div>
+
+    <div class="small-title">A VERY SPECIAL CELEBRATION</div>
+
+    <h1>Happy Birthday</h1>
+    <h2>Our Little Princess</h2>
+
+    <div class="photo-frame">
+      <!-- এখানে আমাতুল্লাহর ছবি বসাবে -->
+      <img src="YOUR_PHOTO_URL" alt="Little Princess Amatullah"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:100px;display:grid;place-items:center;height:100%&quot;>👶🏻</span>';">
+    </div>
+
+    <h2>Amatullah 🎀</h2>
+
+    <p>
+      আজ আমাদের ছোট্ট রাজকন্যার জীবনের<br>
+      প্রথম জন্মদিন! 🎂
+      <br>
+      তোমার হাসিতে ভরে উঠুক পৃথিবীর প্রতিটি সকাল।
+    </p>
+
+    <button class="primary-btn"
+      onclick="document.getElementById('about').scrollIntoView()">
+      Let's Celebrate! 🎉
+    </button>
+  </div>
+
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <h2 class="section-title">Our Little Angel 💗</h2>
+  <p class="section-subtitle">One year of love, laughter and happiness</p>
+
+  <div class="about-card">
+    <div class="big-heart">💖</div>
+    <p>
+      দেখতে দেখতে একটি বছর পার হয়ে গেল!
+      <br>
+      তোমার ছোট্ট ছোট্ট হাসি, মিষ্টি মুখ আর
+      নিষ্পাপ চোখের চাহনিতে আনন্দে ভরে ওঠে
+      আমাদের চারপাশ।
+      <br><br>
+      আমাতুল্লাহ, তুমি আমাদের সবার কাছে
+      অনেক অনেক আদরের। তোমার জীবনের প্রতিটি
+      মুহূর্ত হোক সুন্দর, আনন্দময় ও ভালোবাসায় পূর্ণ।
+    </p>
+    <div style="font-size:35px;margin-top:20px">🌸 🎀 🌸</div>
+  </div>
+</section>
+
+<!-- COUNTDOWN / AGE -->
+<section class="countdown-section">
+  <h2 class="section-title">One Year of Magic ✨</h2>
+  <p class="section-subtitle">365 days of endless cuteness!</p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <strong>01</strong>
+      <span>Beautiful Year</span>
+    </div>
+    <div class="time-box">
+      <strong>12</strong>
+      <span>Lovely Months</span>
+    </div>
+    <div class="time-box">
+      <strong>52</strong>
+      <span>Happy Weeks</span>
+    </div>
+    <div class="time-box">
+      <strong>365</strong>
+      <span>Days of Love</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <h2 class="section-title">Little Memories 📸</h2>
+  <p class="section-subtitle">Every picture tells a beautiful story</p>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="PHOTO_1_URL" alt="Amatullah memory"
+      onerror="this.style.display='none'">
+    </div>
+
+    <div class="gallery-item">
+      <img src="PHOTO_2_URL" alt="Amatullah memory"
+      onerror="this.style.display='none'">
+    </div>
+
+    <div class="gallery-item">
+      <img src="PHOTO_3_URL" alt="Amatullah memory"
+      onerror="this.style.display='none'">
+    </div>
+
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <h2 class="section-title">A Little Letter For You 💌</h2>
+  <p class="section-subtitle">With endless love, our little princess</p>
+
+  <div class="letter">
+    <h3>Dear Amatullah, ❤️</h3>
+
+    <p>
+      তোমাকে প্রথম দেখার সেই আনন্দের মুহূর্তটি
+      হয়তো কখনোই ভোলার নয়।
+    </p>
+
+    <p>
+      তুমি যখন হাসো, মনে হয় পৃথিবীর সব
+      সৌন্দর্য যেন তোমার হাসির মাঝেই লুকিয়ে আছে।
+      তোমার ছোট্ট হাত, মিষ্টি ডাক আর দুষ্টুমিতে
+      প্রতিটি দিন হয়ে ওঠে বিশেষ।
+    </p>
+
+    <p>
+      আল্লাহ তোমাকে নেক হায়াত দান করুন।
+      সুস্থ রাখুন, সুন্দর চরিত্রের অধিকারী করুন
+      এবং দ্বীন ও দুনিয়ায় সফল করুন।
+      তোমার জীবন ভরে উঠুক রহমত, বরকত ও
+      অফুরন্ত ভালোবাসায়।
+    </p>
+
+    <p>
+      অনেক অনেক দোয়া ও ভালোবাসা রইল,
+      আমাদের ছোট্ট রাজকন্যার জন্য। 🌷
+    </p>
+
+    <h3 style="text-align:right;margin-top:25px">
+      With Lots of Love 💕
+    </h3>
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section class="surprise-section">
+  <h2 class="section-title">A Special Surprise 🎁</h2>
+  <p class="section-subtitle">
+    There is something special waiting for you!
+  </p>
+
+  <div class="gift">🎁</div>
+
+  <button class="primary-btn" onclick="openSurprise()">
+    Open Your Surprise 💝
+  </button>
+
+  <div class="surprise-message" id="surprise">
+    <div style="font-size:60px">🎂👑🎈</div>
+
+    <h3>Happy 1st Birthday Amatullah!</h3>
+
+    <p>
+      শুভ জন্মদিন, আমাদের ছোট্ট পরী!
+      <br>
+      তোমার প্রতিটি দিন হোক ফুলের মতো সুন্দর।
+      <br>
+      আল্লাহ তোমাকে সবসময় ভালো রাখুন।
+      <br><br>
+      <strong>তোমার জন্য রইল এক আকাশ ভালোবাসা! ❤️</strong>
+    </p>
+
+    <div style="font-size:35px;margin-top:15px">
+      🧸 🌸 🎀 🦋
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:35px">👑</div>
+
+  <h2>Amatullah's First Birthday</h2>
+
+  <p>Made with Love & Happiness</p>
+
+  <div class="heart">♥ ♥ ♥</div>
+
+  <p style="font-size:13px;margin-top:12px">
+    A little princess, a lifetime of happiness.
+  </p>
+</footer>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn"
+  onclick="toggleMusic()" title="Play music">♫</button>
+
+<script>
+
+// Floating decorations
+const decorations = ['🎈','💗','✨','🌸','🎀','🦋'];
+
+function createFloatingItem() {
+  const item = document.createElement('div');
+  item.className = 'float-item';
+  item.innerText = decorations[
+    Math.floor(Math.random()*decorations.length)
+  ];
+
+  item.style.left = Math.random()*100+'%';
+  item.style.fontSize = (18+Math.random()*20)+'px';
+  item.style.animationDuration = (7+Math.random()*7)+'s';
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),15000);
+}
+
+setInterval(createFloatingItem,700);
+
+// Surprise
+function openSurprise() {
+  const surprise = document.getElementById('surprise');
+
+  surprise.style.display = 'block';
+
+  surprise.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+  launchConfetti();
+}
+
+// Confetti
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function launchConfetti() {
+  const colors = ['#f5a6c5','#e6c16c','#ffffff','#c44d83','#ffdf8b'];
+
+  for(let i=0;i<160;i++) {
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:-20-Math.random()*canvas.height*.5,
+      size:Math.random()*8+4,
+      speed:Math.random()*4+2,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rotation:Math.random()*360
+    });
+  }
+}
+
+function animateConfetti() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p)=>{
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation*Math.PI/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+    ctx.restore();
+
+    p.y+=p.speed;
+    p.x+=Math.sin(p.y*.02);
+    p.rotation+=3;
+  });
+
+  particles=particles.filter(p=>p.y<canvas.height+30);
+
+  requestAnimationFrame(animateConfetti);
+}
+
+animateConfetti();
+
+// Gentle background music using Web Audio
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  523.25,659.25,783.99,659.25,
+  587.33,698.46,880,698.46,
+  523.25,659.25,783.99,1046.50
+];
+
+function playNote() {
+  if(!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type='sine';
+  oscillator.frequency.value=melody[noteIndex%melody.length];
+
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.09,audioContext.currentTime+0.05
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,audioContext.currentTime+0.65
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+0.7);
+
+  noteIndex++;
+}
+
+function toggleMusic() {
+  const btn=document.getElementById('musicBtn');
+
+  if(!audioContext) {
+    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audioContext.state==='suspended') audioContext.resume();
+
+  musicPlaying=!musicPlaying;
+
+  if(musicPlaying) {
+    btn.innerHTML='♫';
+    btn.style.background='#d6ad59';
+    playNote();
+    musicTimer=setInterval(playNote,700);
+  } else {
+    clearInterval(musicTimer);
+    btn.innerHTML='♪';
+    btn.style.background='#c44d83';
+  }
+}
+
+</script>
+
+</body>
+</html>
