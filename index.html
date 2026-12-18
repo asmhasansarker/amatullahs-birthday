@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff0f5">
-<title>Happy 1st Birthday Amatullah 🎂</title>
-<meta name="description" content="A beautiful birthday surprise for our little princess Amatullah.">
+<title>Happy 1st Birthday Amatulla Ahmed Kaynat 🎂</title>
+<meta name="description" content="A beautiful birthday surprise for our little princess Amatulla Ahmed Kaynat.">
 
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
@@ -21,16 +21,27 @@
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+  width:100%;
+}
 
 body {
   font-family:'Hind Siliguri',sans-serif;
   background:var(--cream);
   color:var(--text);
   overflow-x:hidden;
+  width:100%;
+  -webkit-text-size-adjust:100%;
 }
 
-button { font-family:inherit; cursor:pointer; }
+button {
+  font-family:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
 
 .hero {
   min-height:100vh;
@@ -70,23 +81,27 @@ button { font-family:inherit; cursor:pointer; }
 
 .hero h1 {
   font-family:'Playfair Display',serif;
-  font-size:clamp(45px,9vw,85px);
+  font-size:clamp(38px,9vw,85px);
   color:var(--deep);
   line-height:1.15;
   text-shadow:2px 3px 0 #fff;
+  overflow-wrap:break-word;
 }
 
 .hero h2 {
-  font-size:clamp(24px,5vw,38px);
+  font-size:clamp(21px,5vw,38px);
   color:#b77a91;
-  margin-top:15px;
+  margin-top:14px;
   font-weight:500;
+  line-height:1.3;
+  overflow-wrap:break-word;
 }
 
 .hero p {
   margin:20px auto;
   font-size:18px;
   line-height:1.9;
+  max-width:560px;
 }
 
 .photo-frame {
@@ -112,9 +127,12 @@ button { font-family:inherit; cursor:pointer; }
   border:none;
   border-radius:50px;
   padding:14px 30px;
+  min-height:48px;
+  max-width:100%;
   background:linear-gradient(135deg,#e78bb1,#c44d83);
   color:white;
   font-size:17px;
+  line-height:1.3;
   box-shadow:0 7px 20px #c44d8340;
   transition:.3s;
 }
@@ -458,7 +476,7 @@ section { padding:80px 20px; }
   max-width:1000px;
   margin:auto;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:24px;
 }
 
@@ -542,8 +560,9 @@ section { padding:80px 20px; }
 
 .lightbox-content {
   position:relative;
-  max-width:90vw;
+  max-width:94vw;
   max-height:90vh;
+  max-height:90dvh;
   background:#fff;
   padding:14px 14px 18px;
   border-radius:22px;
@@ -553,8 +572,9 @@ section { padding:80px 20px; }
 
 .lightbox-content img {
   display:block;
-  max-width:min(82vw,760px);
-  max-height:70vh;
+  max-width:min(86vw,760px);
+  max-height:68vh;
+  max-height:68dvh;
   width:auto;
   height:auto;
   margin:auto;
@@ -580,6 +600,8 @@ section { padding:80px 20px; }
   font-size:18px;
   font-weight:600;
   color:var(--deep);
+  line-height:1.5;
+  overflow-wrap:break-word;
 }
 
 .lightbox-close {
@@ -680,8 +702,8 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 
 .music-btn {
   position:fixed;
-  bottom:22px;
-  right:20px;
+  bottom:max(20px,env(safe-area-inset-bottom));
+  right:max(18px,env(safe-area-inset-right));
   width:52px;
   height:52px;
   border:none;
@@ -689,6 +711,9 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   background:var(--deep);
   color:white;
   font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   box-shadow:0 5px 20px #0002;
   z-index:10;
 }
@@ -715,15 +740,64 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   z-index:20;
 }
 
+@media(max-width:900px) {
+  .gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+  }
+}
+
 @media(max-width:600px) {
-  section { padding:60px 17px; }
-  .photo-frame { width:185px; height:185px; }
-  .about-card,.letter { padding:27px 20px; }
-  .gallery-item { height:230px; }
-  .section-title { font-size:30px; }
-  .cake { transform:scale(0.92); }
-  .lightbox-content { padding:10px 10px 14px; }
-  .lightbox-close { top:-14px; right:-8px; width:38px; height:38px; font-size:24px; }
+  .hero { padding:56px 16px 64px; min-height:100svh; }
+  .crown { font-size:54px; }
+  .small-title { font-size:12px; letter-spacing:2.4px; margin:14px 0 10px; }
+  .hero p { font-size:16px; line-height:1.8; margin:16px auto; }
+  section { padding:52px 16px; }
+  .photo-frame { width:178px; height:178px; padding:7px; margin:22px auto; }
+  .primary-btn { padding:13px 24px; font-size:16px; }
+  .section-title { font-size:28px; line-height:1.25; }
+  .section-subtitle { font-size:15px; margin-bottom:28px; padding:0 6px; }
+  .about-card,.letter,.surprise-message { padding:24px 18px; border-radius:20px; }
+  .about-card p,.letter p,.surprise-message p { font-size:16px; line-height:1.85; overflow-wrap:break-word; }
+  .letter h3 { font-size:22px; line-height:1.35; overflow-wrap:break-word; }
+  .surprise-message h3 { font-size:23px; line-height:1.35; overflow-wrap:break-word; }
+  .countdown {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:290px;
+    margin:24px auto 0;
+    gap:12px;
+  }
+  .time-box { width:100%; padding:16px 8px; border-radius:16px; }
+  .time-box strong { font-size:30px; }
+  .time-box span { font-size:13px; }
+  .cake-stage { padding-top:34px; margin:12px auto 24px; }
+  .cake { transform:scale(0.88); transform-origin:center bottom; }
+  .wish-message { padding:16px 18px; font-size:16px; margin-top:20px; line-height:1.65; }
+  .gallery-grid { grid-template-columns:1fr; gap:18px; max-width:400px; }
+  .gallery-card { padding:10px 10px 16px; border-radius:20px; }
+  .gallery-item { height:245px; }
+  .gallery-caption { font-size:16px; margin-top:12px; }
+  .lightbox { padding:20px 14px; }
+  .lightbox-content { padding:10px 10px 14px; border-radius:18px; max-width:94vw; }
+  .lightbox-content img { max-width:86vw; max-height:64vh; max-height:64dvh; }
+  .lightbox-fallback { width:min(78vw,300px); height:220px; font-size:70px; }
+  .lightbox-caption { font-size:16px; }
+  .lightbox-close { top:-14px; right:-4px; width:40px; height:40px; font-size:24px; }
+  footer { padding:34px 18px 86px; }
+  footer h2 { font-size:22px; line-height:1.35; overflow-wrap:break-word; }
+  .music-btn { width:48px; height:48px; font-size:20px; bottom:max(16px,env(safe-area-inset-bottom)); right:max(14px,env(safe-area-inset-right)); }
+}
+
+@media(max-width:360px) {
+  .photo-frame { width:156px; height:156px; }
+  .hero h1 { font-size:34px; }
+  .hero h2 { font-size:19px; }
+  .small-title { font-size:11px; letter-spacing:1.8px; }
+  .cake { transform:scale(0.8); }
+  .gallery-item { height:220px; }
+  .countdown { max-width:256px; gap:10px; }
+  .primary-btn { padding:12px 20px; font-size:15px; }
 }
 </style>
 </head>
@@ -744,11 +818,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     <h2>Our Little Princess</h2>
 
     <div class="photo-frame">
-      <img src="/assets/aistudio/image_bc327f8e.png" alt="Little Princess Amatullah"
+      <img src="./public/assets/aistudio/image_bc327f8e.png" alt="Little Princess Amatulla Ahmed Kaynat"
       onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:100px;display:grid;place-items:center;height:100%&quot;>👶🏻</span>';">
     </div>
 
-    <h2>Amatullah 🎀</h2>
+    <h2>Amatulla Ahmed Kaynat 🎀</h2>
 
     <p>
       আজ আমাদের ছোট্ট রাজকন্যার জীবনের<br>
@@ -779,7 +853,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
       নিষ্পাপ চোখের চাহনিতে আনন্দে ভরে ওঠে
       আমাদের চারপাশ।
       <br><br>
-      আমাতুল্লাহ, তুমি আমাদের সবার কাছে
+      আমাতুল্লাহ আহমেদ কায়নাত, তুমি আমাদের সবার কাছে
       অনেক অনেক আদরের। তোমার জীবনের প্রতিটি
       মুহূর্ত হোক সুন্দর, আনন্দময় ও ভালোবাসায় পূর্ণ।
     </p>
@@ -815,7 +889,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 <!-- INTERACTIVE CAKE & CANDLE -->
 <section class="cake-section" id="cake">
   <h2 class="section-title">Make a Birthday Wish 🎂</h2>
-  <p class="section-subtitle">ছোট্ট আমাতুল্লাহর জন্য একটি মিষ্টি উইশ করুন!</p>
+  <p class="section-subtitle">ছোট্ট আমাতুল্লাহ আহমেদ কায়নাতের জন্য একটি মিষ্টি উইশ করুন!</p>
 
   <div class="cake-stage">
     <div class="cake">
@@ -854,7 +928,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   </button>
 
   <div class="wish-message" id="wishMessage">
-    মাশাআল্লাহ! তোমার সব দোয়া ও উইশ কবুল হোক, আমাতুল্লাহ! 🎉
+    মাশাআল্লাহ! তোমার সব দোয়া ও উইশ কবুল হোক, আমাতুল্লাহ আহমেদ কায়নাত! 🎉
   </div>
 </section>
 
@@ -866,23 +940,23 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   <div class="gallery-grid">
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহর প্রথম হাসি 😊', '😊')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহর প্রথম হাসি 😊', '😊')">
+      onclick="openLightbox('./public/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহ আহমেদ কায়নাতের প্রথম হাসি 😊', '😊')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহ আহমেদ কায়নাতের প্রথম হাসি 😊', '😊')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">😊</span>
-        <img src="/assets/aistudio/image_e9474b8e.png" alt="আমাতুল্লাহর প্রথম হাসি"
+        <img src="./public/assets/aistudio/image_e9474b8e.png" alt="আমাতুল্লাহ আহমেদ কায়নাতের প্রথম হাসি"
         style="object-position:center 25%"
         onerror="this.style.display='none'">
       </div>
-      <p class="gallery-caption">আমাতুল্লাহর প্রথম হাসি 😊</p>
+      <p class="gallery-caption">আমাতুল্লাহ আহমেদ কায়নাতের প্রথম হাসি 😊</p>
     </div>
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')">
+      onclick="openLightbox('./public/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">🌺</span>
-        <img src="/assets/aistudio/image_df9e7e47.png" alt="ফুলের মুকুটে ছোট্ট রাজকন্যা"
+        <img src="./public/assets/aistudio/image_df9e7e47.png" alt="ফুলের মুকুটে ছোট্ট রাজকন্যা"
         style="object-position:center 18%"
         onerror="this.style.display='none'">
       </div>
@@ -890,11 +964,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     </div>
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')">
+      onclick="openLightbox('./public/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">🌸</span>
-        <img src="/assets/aistudio/image_451333e1.png" alt="ছোট্ট পরীর মিষ্টি মুহূর্ত"
+        <img src="./public/assets/aistudio/image_451333e1.png" alt="ছোট্ট পরীর মিষ্টি মুহূর্ত"
         style="object-position:center 20%"
         onerror="this.style.display='none'">
       </div>
@@ -902,11 +976,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     </div>
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')">
+      onclick="openLightbox('./public/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">😄</span>
-        <img src="/assets/aistudio/image_9e955bed.png" alt="মনভোলানো খিলখিল হাসি"
+        <img src="./public/assets/aistudio/image_9e955bed.png" alt="মনভোলানো খিলখিল হাসি"
         style="object-position:center 18%"
         onerror="this.style.display='none'">
       </div>
@@ -914,11 +988,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     </div>
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')">
+      onclick="openLightbox('./public/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">🧸</span>
-        <img src="/assets/aistudio/image_928ea666.png" alt="খেলনার সাথে দুষ্টুমি"
+        <img src="./public/assets/aistudio/image_928ea666.png" alt="খেলনার সাথে দুষ্টুমি"
         style="object-position:center 35%"
         onerror="this.style.display='none'">
       </div>
@@ -926,11 +1000,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     </div>
 
     <div class="gallery-card" role="button" tabindex="0"
-      onclick="openLightbox('/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')"
-      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')">
+      onclick="openLightbox('./public/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('./public/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')">
       <div class="gallery-item">
         <span class="gallery-placeholder" aria-hidden="true">💕</span>
-        <img src="/assets/aistudio/image_f3aabf67.png" alt="মায়াবী চোখের চাহনি"
+        <img src="./public/assets/aistudio/image_f3aabf67.png" alt="মায়াবী চোখের চাহনি"
         style="object-position:center 28%"
         onerror="this.style.display='none'">
       </div>
@@ -956,7 +1030,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   <p class="section-subtitle">With endless love, our little princess</p>
 
   <div class="letter">
-    <h3>Dear Amatullah, ❤️</h3>
+    <h3>Dear Amatulla Ahmed Kaynat, ❤️</h3>
 
     <p>
       তোমাকে প্রথম দেখার সেই আনন্দের মুহূর্তটি
@@ -1005,7 +1079,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   <div class="surprise-message" id="surprise">
     <div style="font-size:60px">🎂👑🎈</div>
 
-    <h3>Happy 1st Birthday Amatullah!</h3>
+    <h3>Happy 1st Birthday Amatulla Ahmed Kaynat!</h3>
 
     <p>
       শুভ জন্মদিন, আমাদের ছোট্ট পরী!
@@ -1027,7 +1101,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 <footer>
   <div style="font-size:35px">👑</div>
 
-  <h2>Amatullah's First Birthday</h2>
+  <h2>Amatulla Ahmed Kaynat's First Birthday</h2>
 
   <p>Made with Love & Happiness</p>
 
@@ -1039,7 +1113,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 </footer>
 
 <!-- BACKGROUND AUDIO -->
-<audio id="bgMusic" src="/assets/aistudio/sun_upon_your_face_e87e4724.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="./public/assets/aistudio/sun_upon_your_face_e87e4724.mp3" loop preload="auto"></audio>
 
 <!-- MUSIC BUTTON -->
 <button class="music-btn" id="musicBtn"
@@ -1057,7 +1131,7 @@ function createFloatingItem() {
     Math.floor(Math.random()*decorations.length)
   ];
 
-  item.style.left = Math.random()*100+'%';
+  item.style.left = (2 + Math.random()*88)+'%';
   item.style.fontSize = (18+Math.random()*20)+'px';
   item.style.animationDuration = (7+Math.random()*7)+'s';
 
