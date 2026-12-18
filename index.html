@@ -104,6 +104,7 @@ button { font-family:inherit; cursor:pointer; }
   height:100%;
   border-radius:50%;
   object-fit:cover;
+  object-position:center 22%;
   border:4px solid white;
 }
 
@@ -191,32 +192,419 @@ section { padding:80px 20px; }
 
 .time-box span { font-size:14px; }
 
+.cake-section {
+  background:linear-gradient(135deg,#fff6fa,#fffaf0);
+  text-align:center;
+}
+
+.cake-stage {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin:20px auto 34px;
+  padding-top:46px;
+}
+
+.cake {
+  position:relative;
+  width:220px;
+  height:165px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+.candle-wrap {
+  position:relative;
+  width:18px;
+  height:56px;
+  margin-bottom:-2px;
+  z-index:4;
+}
+
+.candle {
+  width:100%;
+  height:100%;
+  border-radius:6px 6px 2px 2px;
+  background:repeating-linear-gradient(
+    -35deg,
+    #fff 0px,
+    #fff 6px,
+    #f5a6c5 6px,
+    #f5a6c5 12px
+  );
+  border:2px solid #f0cde0;
+  box-shadow:0 3px 8px #c44d8322;
+}
+
+.wick {
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%);
+  width:3px;
+  height:10px;
+  background:#5c3a46;
+  border-radius:2px;
+}
+
+.flame-glow {
+  position:absolute;
+  top:-46px;
+  left:50%;
+  transform:translateX(-50%);
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,102,0.55) 0%,rgba(255,179,71,0.18) 45%,transparent 70%);
+  pointer-events:none;
+  animation:glowPulse 1.4s ease-in-out infinite;
+  transition:opacity .4s ease, transform .4s ease;
+}
+
+.flame {
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%) rotate(0deg);
+  width:18px;
+  height:28px;
+  border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 72%,#fff7c2 0%,#ffd24d 42%,#ff8c42 82%,#e05a47 100%);
+  box-shadow:0 0 14px rgba(255,196,61,0.75);
+  transform-origin:50% 90%;
+  animation:flicker .18s ease-in-out infinite alternate;
+  transition:opacity .35s ease, transform .35s ease;
+}
+
+@keyframes flicker {
+  0% { transform:translateX(-50%) scale(1,1) rotate(-3deg); }
+  50% { transform:translateX(-50%) scale(0.95,1.06) rotate(2deg); }
+  100% { transform:translateX(-50%) scale(1.04,0.96) rotate(-1deg); }
+}
+
+@keyframes glowPulse {
+  0%,100% { transform:translateX(-50%) scale(1); opacity:.85; }
+  50% { transform:translateX(-50%) scale(1.16); opacity:1; }
+}
+
+.candle-wrap.extinguished .flame,
+.candle-wrap.extinguished .flame-glow {
+  opacity:0;
+  transform:translateX(-50%) scale(0.2);
+  animation:none;
+  pointer-events:none;
+}
+
+.smoke-container {
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:30px;
+  height:60px;
+  pointer-events:none;
+}
+
+.smoke-puff {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:14px;
+  height:14px;
+  margin-left:-7px;
+  border-radius:50%;
+  background:rgba(190,175,182,0.72);
+  opacity:0;
+}
+
+.candle-wrap.smoking .smoke-puff:nth-child(1) {
+  animation:smokeRise 1.6s ease-out forwards;
+}
+
+.candle-wrap.smoking .smoke-puff:nth-child(2) {
+  animation:smokeRiseLeft 1.9s ease-out 0.14s forwards;
+}
+
+.candle-wrap.smoking .smoke-puff:nth-child(3) {
+  animation:smokeRiseRight 1.75s ease-out 0.28s forwards;
+}
+
+@keyframes smokeRise {
+  0% { opacity:0.85; transform:translate(0,0) scale(0.6); }
+  50% { opacity:0.5; transform:translate(-6px,-34px) scale(1.4); }
+  100% { opacity:0; transform:translate(8px,-76px) scale(2.2); }
+}
+
+@keyframes smokeRiseLeft {
+  0% { opacity:0.75; transform:translate(0,0) scale(0.5); }
+  55% { opacity:0.42; transform:translate(-16px,-38px) scale(1.5); }
+  100% { opacity:0; transform:translate(-24px,-72px) scale(2.1); }
+}
+
+@keyframes smokeRiseRight {
+  0% { opacity:0.7; transform:translate(0,0) scale(0.5); }
+  50% { opacity:0.38; transform:translate(14px,-30px) scale(1.3); }
+  100% { opacity:0; transform:translate(22px,-68px) scale(2); }
+}
+
+.cake-tier {
+  position:relative;
+  border-radius:16px 16px 8px 8px;
+  overflow:hidden;
+  box-shadow:0 6px 18px #c44d831f;
+}
+
+.cake-tier-top {
+  width:136px;
+  height:52px;
+  background:linear-gradient(180deg,#ffd7e7,#f5a6c5);
+  border:2px solid #f2b7cf;
+  z-index:3;
+}
+
+.cake-tier-bottom {
+  width:196px;
+  height:66px;
+  margin-top:-4px;
+  background:linear-gradient(180deg,#fce4ed,#e78bb1);
+  border:2px solid #e6a0bc;
+  z-index:2;
+}
+
+.frosting {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:18px;
+  background:#fffaf5;
+  border-radius:12px 12px 0 0;
+}
+
+.frosting::after {
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  top:10px;
+  height:16px;
+  background:radial-gradient(circle at 12px 0,#fffaf5 10px,transparent 11px) repeat-x;
+  background-size:24px 16px;
+}
+
+.sprinkles {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.sprinkles span {
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  box-shadow:0 1px 2px #0001;
+}
+
+.cake-tier-top .sprinkles span:nth-child(1) { top:30px; left:22px; background:#fff; }
+.cake-tier-top .sprinkles span:nth-child(2) { top:34px; left:52px; background:#d6ad59; }
+.cake-tier-top .sprinkles span:nth-child(3) { top:28px; left:82px; background:#fff; }
+.cake-tier-top .sprinkles span:nth-child(4) { top:35px; left:108px; background:#d6ad59; }
+
+.cake-tier-bottom .sprinkles span:nth-child(1) { top:36px; left:24px; background:#d6ad59; }
+.cake-tier-bottom .sprinkles span:nth-child(2) { top:42px; left:60px; background:#fff; }
+.cake-tier-bottom .sprinkles span:nth-child(3) { top:34px; left:96px; background:#d6ad59; }
+.cake-tier-bottom .sprinkles span:nth-child(4) { top:44px; left:132px; background:#fff; }
+.cake-tier-bottom .sprinkles span:nth-child(5) { top:36px; left:164px; background:#d6ad59; }
+
+.cake-plate {
+  width:242px;
+  height:16px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff,#ead7df);
+  border:2px solid #e6c16c;
+  box-shadow:0 8px 20px #c44d8326;
+  margin-top:-6px;
+  z-index:1;
+}
+
+.wish-message {
+  display:none;
+  max-width:600px;
+  margin:26px auto 0;
+  padding:20px 26px;
+  background:#fff0f6;
+  border:1px solid #f6d2e0;
+  border-radius:20px;
+  font-size:19px;
+  font-weight:600;
+  color:var(--deep);
+  line-height:1.7;
+  box-shadow:0 8px 24px #c44d8318;
+  animation:appear .6s ease;
+}
+
+.wish-message.visible {
+  display:block;
+}
+
 .gallery { background:white; }
 
 .gallery-grid {
   max-width:1000px;
   margin:auto;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+
+.gallery-card {
+  background:#fff9fc;
+  border:1px solid #f7dbe6;
+  border-radius:22px;
+  padding:12px 12px 18px;
+  box-shadow:0 8px 25px #c44d8315;
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.gallery-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 14px 32px #c44d8328;
 }
 
 .gallery-item {
-  height:280px;
+  position:relative;
+  height:260px;
   overflow:hidden;
-  border-radius:20px;
+  border-radius:16px;
   background:linear-gradient(135deg,#ffe4ef,#fff2db);
-  box-shadow:0 8px 25px #c44d8315;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .gallery-item img {
+  position:relative;
+  z-index:2;
   width:100%;
   height:100%;
   object-fit:cover;
+  object-position:center 24%;
   transition:.5s;
 }
 
-.gallery-item:hover img { transform:scale(1.08); }
+.gallery-card:hover .gallery-item img { transform:scale(1.07); }
+
+.gallery-placeholder {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:58px;
+  z-index:1;
+}
+
+.gallery-caption {
+  margin-top:14px;
+  text-align:center;
+  font-size:17px;
+  font-weight:600;
+  color:var(--deep);
+}
+
+.lightbox {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(66,30,48,0.82);
+  backdrop-filter:blur(4px);
+  z-index:100;
+  padding:24px;
+  align-items:center;
+  justify-content:center;
+}
+
+.lightbox.open {
+  display:flex;
+  animation:fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.lightbox-content {
+  position:relative;
+  max-width:90vw;
+  max-height:90vh;
+  background:#fff;
+  padding:14px 14px 18px;
+  border-radius:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  text-align:center;
+}
+
+.lightbox-content img {
+  display:block;
+  max-width:min(82vw,760px);
+  max-height:70vh;
+  width:auto;
+  height:auto;
+  margin:auto;
+  border-radius:14px;
+  object-fit:contain;
+  background:linear-gradient(135deg,#ffe4ef,#fff2db);
+}
+
+.lightbox-fallback {
+  display:none;
+  width:min(76vw,420px);
+  height:280px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ffe4ef,#fff2db);
+  align-items:center;
+  justify-content:center;
+  font-size:88px;
+  margin:auto;
+}
+
+.lightbox-caption {
+  margin-top:12px;
+  font-size:18px;
+  font-weight:600;
+  color:var(--deep);
+}
+
+.lightbox-close {
+  position:absolute;
+  top:-16px;
+  right:-16px;
+  width:42px;
+  height:42px;
+  border:none;
+  border-radius:50%;
+  background:var(--deep);
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.28);
+  transition:transform .2s ease, background .2s ease;
+}
+
+.lightbox-close:hover {
+  transform:scale(1.08);
+  background:var(--gold);
+}
 
 .letter-section {
   background:linear-gradient(135deg,#fff2f6,#fff9ef);
@@ -306,7 +694,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 }
 
 .float-item {
-  position:absolute;
+  position:fixed;
   bottom:-60px;
   opacity:.6;
   pointer-events:none;
@@ -331,8 +719,11 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   section { padding:60px 17px; }
   .photo-frame { width:185px; height:185px; }
   .about-card,.letter { padding:27px 20px; }
-  .gallery-item { height:240px; }
+  .gallery-item { height:230px; }
   .section-title { font-size:30px; }
+  .cake { transform:scale(0.92); }
+  .lightbox-content { padding:10px 10px 14px; }
+  .lightbox-close { top:-14px; right:-8px; width:38px; height:38px; font-size:24px; }
 }
 </style>
 </head>
@@ -353,8 +744,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     <h2>Our Little Princess</h2>
 
     <div class="photo-frame">
-      <!-- এখানে আমাতুল্লাহর ছবি বসাবে -->
-      <img src="YOUR_PHOTO_URL" alt="Little Princess Amatullah"
+      <img src="/assets/aistudio/image_bc327f8e.png" alt="Little Princess Amatullah"
       onerror="this.style.display='none';this.parentElement.innerHTML='<span style=&quot;font-size:100px;display:grid;place-items:center;height:100%&quot;>👶🏻</span>';">
     </div>
 
@@ -368,7 +758,7 @@ footer .heart { color:#ffb1cf; font-size:22px; }
     </p>
 
     <button class="primary-btn"
-      onclick="document.getElementById('about').scrollIntoView()">
+      onclick="startCelebration()">
       Let's Celebrate! 🎉
     </button>
   </div>
@@ -422,6 +812,52 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   </div>
 </section>
 
+<!-- INTERACTIVE CAKE & CANDLE -->
+<section class="cake-section" id="cake">
+  <h2 class="section-title">Make a Birthday Wish 🎂</h2>
+  <p class="section-subtitle">ছোট্ট আমাতুল্লাহর জন্য একটি মিষ্টি উইশ করুন!</p>
+
+  <div class="cake-stage">
+    <div class="cake">
+      <div class="candle-wrap" id="candleWrap">
+        <div class="flame-glow"></div>
+        <div class="flame"></div>
+        <div class="smoke-container" aria-hidden="true">
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+        </div>
+        <div class="wick"></div>
+        <div class="candle"></div>
+      </div>
+
+      <div class="cake-tier cake-tier-top">
+        <div class="frosting"></div>
+        <div class="sprinkles">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="cake-tier cake-tier-bottom">
+        <div class="frosting"></div>
+        <div class="sprinkles">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="cake-plate"></div>
+    </div>
+  </div>
+
+  <button class="primary-btn" id="candleBtn" onclick="toggleCandle()">
+    মোমবাতি নিভিয়ে উইশ করুন 🕯️
+  </button>
+
+  <div class="wish-message" id="wishMessage">
+    মাশাআল্লাহ! তোমার সব দোয়া ও উইশ কবুল হোক, আমাতুল্লাহ! 🎉
+  </div>
+</section>
+
 <!-- GALLERY -->
 <section class="gallery">
   <h2 class="section-title">Little Memories 📸</h2>
@@ -429,23 +865,90 @@ footer .heart { color:#ffb1cf; font-size:22px; }
 
   <div class="gallery-grid">
 
-    <div class="gallery-item">
-      <img src="PHOTO_1_URL" alt="Amatullah memory"
-      onerror="this.style.display='none'">
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহর প্রথম হাসি 😊', '😊')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_e9474b8e.png', 'আমাতুল্লাহর প্রথম হাসি 😊', '😊')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">😊</span>
+        <img src="/assets/aistudio/image_e9474b8e.png" alt="আমাতুল্লাহর প্রথম হাসি"
+        style="object-position:center 25%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">আমাতুল্লাহর প্রথম হাসি 😊</p>
     </div>
 
-    <div class="gallery-item">
-      <img src="PHOTO_2_URL" alt="Amatullah memory"
-      onerror="this.style.display='none'">
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_df9e7e47.png', 'ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺', '🌺')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">🌺</span>
+        <img src="/assets/aistudio/image_df9e7e47.png" alt="ফুলের মুকুটে ছোট্ট রাজকন্যা"
+        style="object-position:center 18%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">ফুলের মুকুটে ছোট্ট রাজকন্যা 🌺</p>
     </div>
 
-    <div class="gallery-item">
-      <img src="PHOTO_3_URL" alt="Amatullah memory"
-      onerror="this.style.display='none'">
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_451333e1.png', 'ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸', '🌸')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">🌸</span>
+        <img src="/assets/aistudio/image_451333e1.png" alt="ছোট্ট পরীর মিষ্টি মুহূর্ত"
+        style="object-position:center 20%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">ছোট্ট পরীর মিষ্টি মুহূর্ত 🌸</p>
+    </div>
+
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_9e955bed.png', 'মনভোলানো খিলখিল হাসি 😄', '😄')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">😄</span>
+        <img src="/assets/aistudio/image_9e955bed.png" alt="মনভোলানো খিলখিল হাসি"
+        style="object-position:center 18%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">মনভোলানো খিলখিল হাসি 😄</p>
+    </div>
+
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_928ea666.png', 'খেলনার সাথে দুষ্টুমি 🧸', '🧸')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">🧸</span>
+        <img src="/assets/aistudio/image_928ea666.png" alt="খেলনার সাথে দুষ্টুমি"
+        style="object-position:center 35%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">খেলনার সাথে দুষ্টুমি 🧸</p>
+    </div>
+
+    <div class="gallery-card" role="button" tabindex="0"
+      onclick="openLightbox('/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')"
+      onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('/assets/aistudio/image_f3aabf67.png', 'মায়াবী চোখের চাহনি 💕', '💕')">
+      <div class="gallery-item">
+        <span class="gallery-placeholder" aria-hidden="true">💕</span>
+        <img src="/assets/aistudio/image_f3aabf67.png" alt="মায়াবী চোখের চাহনি"
+        style="object-position:center 28%"
+        onerror="this.style.display='none'">
+      </div>
+      <p class="gallery-caption">মায়াবী চোখের চাহনি 💕</p>
     </div>
 
   </div>
 </section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBackdrop(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="" onerror="showLightboxFallback()">
+    <div class="lightbox-fallback" id="lightboxFallback"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
 
 <!-- LETTER -->
 <section class="letter-section">
@@ -535,9 +1038,12 @@ footer .heart { color:#ffb1cf; font-size:22px; }
   </p>
 </footer>
 
+<!-- BACKGROUND AUDIO -->
+<audio id="bgMusic" src="/assets/aistudio/sun_upon_your_face_e87e4724.mp3" loop preload="auto"></audio>
+
 <!-- MUSIC BUTTON -->
 <button class="music-btn" id="musicBtn"
-  onclick="toggleMusic()" title="Play music">♫</button>
+  onclick="toggleMusic()" title="Play music" aria-label="Play music">♫</button>
 
 <script>
 
@@ -628,64 +1134,120 @@ function animateConfetti() {
 
 animateConfetti();
 
-// Gentle background music using Web Audio
-let audioContext = null;
-let musicTimer = null;
-let musicPlaying = false;
-let noteIndex = 0;
+// Interactive Birthday Cake & Candle
+let candleLit = true;
 
-const melody = [
-  523.25,659.25,783.99,659.25,
-  587.33,698.46,880,698.46,
-  523.25,659.25,783.99,1046.50
-];
+function toggleCandle() {
+  const candleWrap = document.getElementById('candleWrap');
+  const candleBtn = document.getElementById('candleBtn');
+  const wishMessage = document.getElementById('wishMessage');
 
-function playNote() {
-  if(!audioContext || !musicPlaying) return;
+  if (candleLit) {
+    candleLit = false;
+    candleWrap.classList.add('extinguished');
+    candleWrap.classList.remove('smoking');
+    void candleWrap.offsetWidth;
+    candleWrap.classList.add('smoking');
 
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
+    wishMessage.classList.add('visible');
+    candleBtn.textContent = 'আবার মোমবাতি জ্বালান ✨';
+    launchConfetti();
+  } else {
+    candleLit = true;
+    candleWrap.classList.remove('extinguished', 'smoking');
+    wishMessage.classList.remove('visible');
+    candleBtn.textContent = 'মোমবাতি নিভিয়ে উইশ করুন 🕯️';
+  }
+}
 
-  oscillator.type='sine';
-  oscillator.frequency.value=melody[noteIndex%melody.length];
+// Gallery Lightbox
+let activeLightboxEmoji = '🎀';
 
-  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.09,audioContext.currentTime+0.05
-  );
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,audioContext.currentTime+0.65
-  );
+function openLightbox(src, caption, fallbackEmoji) {
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const fallback = document.getElementById('lightboxFallback');
+  const captionEl = document.getElementById('lightboxCaption');
 
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
+  activeLightboxEmoji = fallbackEmoji || '🎀';
+  fallback.style.display = 'none';
+  fallback.textContent = activeLightboxEmoji;
+  img.style.display = 'block';
+  img.src = src;
+  img.alt = caption;
+  captionEl.textContent = caption;
 
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+0.7);
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
 
-  noteIndex++;
+function showLightboxFallback() {
+  const img = document.getElementById('lightboxImg');
+  const fallback = document.getElementById('lightboxFallback');
+  img.style.display = 'none';
+  fallback.style.display = 'flex';
+  fallback.textContent = activeLightboxEmoji;
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOnBackdrop(event) {
+  if (event.target.id === 'lightbox') {
+    closeLightbox();
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+});
+
+// Background audio controls
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+function updateMusicButton(isPlaying) {
+  if (isPlaying) {
+    musicBtn.innerHTML = '❚❚';
+    musicBtn.title = 'Pause music';
+    musicBtn.setAttribute('aria-label', 'Pause music');
+    musicBtn.style.background = '#d6ad59';
+  } else {
+    musicBtn.innerHTML = '♫';
+    musicBtn.title = 'Play music';
+    musicBtn.setAttribute('aria-label', 'Play music');
+    musicBtn.style.background = '#c44d83';
+  }
+}
+
+bgMusic.addEventListener('play', () => updateMusicButton(true));
+bgMusic.addEventListener('pause', () => updateMusicButton(false));
+
+function startMusicIfPaused() {
+  if (bgMusic.paused) {
+    bgMusic.play().catch(() => {
+      updateMusicButton(false);
+    });
+  }
+}
+
+function startCelebration() {
+  startMusicIfPaused();
+  document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
 }
 
 function toggleMusic() {
-  const btn=document.getElementById('musicBtn');
-
-  if(!audioContext) {
-    audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  }
-
-  if(audioContext.state==='suspended') audioContext.resume();
-
-  musicPlaying=!musicPlaying;
-
-  if(musicPlaying) {
-    btn.innerHTML='♫';
-    btn.style.background='#d6ad59';
-    playNote();
-    musicTimer=setInterval(playNote,700);
+  if (bgMusic.paused) {
+    bgMusic.play().catch(() => {
+      updateMusicButton(false);
+    });
   } else {
-    clearInterval(musicTimer);
-    btn.innerHTML='♪';
-    btn.style.background='#c44d83';
+    bgMusic.pause();
   }
 }
 
